@@ -19,6 +19,10 @@ final class DocumentStoreTest extends TestCase
         $Native->Save('key', 0, $Data);
         $Dbal = new DocumentStore($Connection);
         $Dbal->InitializeSchema();
+        self::assertSame(1, $Dbal->Revision('key'));
+        self::assertSame(1, $Native->Revision('key'));
+        self::assertSame(0, $Dbal->Revision('missing'));
+        self::assertSame(0, $Native->Revision('missing'));
         self::assertSame(['revision' => 1, 'data' => $Data], $Dbal->Load('key'));
         self::assertSame(2, $Dbal->Save('key', 1, ['next' => true]));
         self::assertSame(['revision' => 2, 'data' => ['next' => true]], $Native->Load('key'));
@@ -49,7 +53,7 @@ final class DocumentStoreTest extends TestCase
         $Store->InitializeSchema();
         $Connection->beginTransaction();
         try {
-            foreach ([fn () => $Store->Save('key', 0, []), fn () => $Store->Load('key'), fn () => $Store->InitializeSchema()] as $Operation) {
+            foreach ([fn () => $Store->Save('key', 0, []), fn () => $Store->Load('key'), fn () => $Store->Revision('key'), fn () => $Store->InitializeSchema()] as $Operation) {
                 try { $Operation(); self::fail('Active transaction accepted'); }
                 catch (\LogicException) { self::assertTrue($Connection->isTransactionActive()); }
             }

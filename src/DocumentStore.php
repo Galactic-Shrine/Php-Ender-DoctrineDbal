@@ -9,10 +9,10 @@ use Doctrine\DBAL\Platforms\AbstractMySQLPlatform;
 use Doctrine\DBAL\Platforms\SQLitePlatform;
 use GalacticShrine\Ender\Storage\DocumentCodec;
 use GalacticShrine\Ender\Storage\Exception\StorageConflictException;
-use GalacticShrine\Ender\Storage\VersionedStoreInterface;
+use GalacticShrine\Ender\Storage\RevisionAwareStoreInterface;
 
 /** DBAL adapter for the existing Ender document schema. A dedicated autocommit connection is required. */
-final class DocumentStore implements VersionedStoreInterface
+final class DocumentStore implements RevisionAwareStoreInterface
 {
     private readonly bool $Mysql;
 
@@ -38,6 +38,17 @@ final class DocumentStore implements VersionedStoreInterface
                 document_key TEXT PRIMARY KEY COLLATE BINARY NOT NULL,
                 revision INTEGER NOT NULL CHECK (revision > 0), payload TEXT NOT NULL)';
         $this->Database->executeStatement($Sql);
+    }
+
+    public function Revision(string $Key): int
+    {
+        DocumentCodec::CheckKey($Key);
+        $this->AssertConnection();
+        $Value = $this->Database->fetchOne('SELECT revision FROM ender_documents WHERE document_key = ?', [$Key], [ParameterType::STRING]);
+        if ($Value === false) { return 0; }
+        $Revision = filter_var($Value, FILTER_VALIDATE_INT);
+        if ($Revision === false || $Revision < 1) { throw new \RuntimeException('Invalid persisted document revision.'); }
+        return $Revision;
     }
 
     public function Load(string $Key): array
