@@ -1,0 +1,4 @@
+{
+  "ender.doctrine.date_platform_unsupported": "A base de dados não suporta o tipo de data seleccionado.",
+  "ender.doctrine.date_type_conflict": "O aplicativo já tem um tipo de data conflitante."
+}

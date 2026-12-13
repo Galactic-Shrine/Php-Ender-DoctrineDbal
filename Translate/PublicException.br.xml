@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<translations xml:space="preserve">
+  <text key="ender.doctrine.date_platform_unsupported">Database non support the selected date type.</text>
+  <text key="ender.doctrine.date_type_conflict">D&#x27;Aplikation e&#x27; e&#x27; e&#x27; e&#x27; e&#x27; e&#x27; e&#x27; e&#x27; e&#x27; e&#x27; e&#x27; e&#x27; e&#x27; e&#x27; e&#x27; e&#x27; e&#x27; e.</text>
+</translations>

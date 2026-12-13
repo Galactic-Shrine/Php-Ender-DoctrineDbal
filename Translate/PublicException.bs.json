@@ -1,0 +1,4 @@
+{
+  "ender.doctrine.date_platform_unsupported": "Database ne podržava odabran tip datuma.",
+  "ender.doctrine.date_type_conflict": "Prijava već ima sukobnu vrstu datuma."
+}

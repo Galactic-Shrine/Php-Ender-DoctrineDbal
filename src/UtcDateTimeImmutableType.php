@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace GalacticShrine\Ender\DoctrineDbal;
 
+use GalacticShrine\Translation\Contracts\ExceptionMessages;
 use DateTimeImmutable;
 use DateTimeZone;
 use Doctrine\DBAL\Platforms\AbstractPlatform;
@@ -26,7 +27,10 @@ final class UtcDateTimeImmutableType extends DateTimeImmutableType
         return match (true) {
             $platform instanceof AbstractMySQLPlatform => 'DATETIME(6)',
             $platform instanceof SQLitePlatform => 'DATETIME',
-            default => throw new \LogicException('The UTC microsecond type supports MySQL and SQLite.'),
+            default => throw ExceptionMessages::Attach(
+                new \LogicException('The UTC microsecond type supports MySQL and SQLite.'),
+                'ender.doctrine.date_platform_unsupported',
+            ),
         };
     }
 

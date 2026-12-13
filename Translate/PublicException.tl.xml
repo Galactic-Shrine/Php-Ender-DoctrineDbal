@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<translations xml:space="preserve">
+  <text key="ender.doctrine.date_platform_unsupported">Hindi sinusuportahan ng database ang napiling uri ng petsa.</text>
+  <text key="ender.doctrine.date_type_conflict">Ang aplikasyon ay mayroon nang nagkakasalungatang uri ng petsa.</text>
+</translations>

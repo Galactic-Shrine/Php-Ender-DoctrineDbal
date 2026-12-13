@@ -1,0 +1,4 @@
+{
+  "ender.doctrine.date_platform_unsupported": "Databaza nuk suporton llojin e zgjedhur të datës.",
+  "ender.doctrine.date_type_conflict": "Aplikativi ka tashmë një lloj date kontradiktore."
+}

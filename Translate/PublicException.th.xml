@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<translations xml:space="preserve">
+  <text key="ender.doctrine.date_platform_unsupported">ฐานข้อมูลไม่รองรับชนิดของวันที่ที่เลือกไว้</text>
+  <text key="ender.doctrine.date_type_conflict">โปรแกรมมีประเภทของวันที่ขัดแย้งอยู่แล้ว</text>
+</translations>

@@ -1,0 +1,4 @@
+{
+  "ender.doctrine.date_platform_unsupported": "Databáza nepodporuje vybraný typ dátumu.",
+  "ender.doctrine.date_type_conflict": "Aplikácia už má protichodný dátum."
+}

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<translations xml:space="preserve">
+  <text key="ender.doctrine.date_platform_unsupported">数据库不支持选定的日期类型。</text>
+  <text key="ender.doctrine.date_type_conflict">应用程序已经有相冲突的日期类型。</text>
+</translations>

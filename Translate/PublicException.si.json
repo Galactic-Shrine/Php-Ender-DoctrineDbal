@@ -1,0 +1,4 @@
+{
+  "ender.doctrine.date_platform_unsupported": "Database එක තෝරාගත් daty type එක සහාය නොකරයි.",
+  "ender.doctrine.date_type_conflict": "මෙම ප්රතිචාරය දැනටමත් විරුද්ධ දිනය වර්ගයක් ඇත."
+}

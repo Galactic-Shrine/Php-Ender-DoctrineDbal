@@ -2,6 +2,7 @@
 declare(strict_types=1);
 namespace GalacticShrine\Ender\DoctrineDbal;
 
+use GalacticShrine\Translation\Contracts\ExceptionMessages;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Doctrine\DBAL\ParameterType;
@@ -20,7 +21,10 @@ final class DocumentStore implements RevisionAwareStoreInterface
     {
         $Platform = $Database->getDatabasePlatform();
         if (!$Platform instanceof SQLitePlatform && !$Platform instanceof AbstractMySQLPlatform) {
-            throw new \InvalidArgumentException('Document storage supports SQLite and MySQL platforms.');
+            throw ExceptionMessages::Attach(
+                new \InvalidArgumentException('Document storage supports SQLite and MySQL platforms.'),
+                'ender.storage.connection_incompatible',
+            );
         }
         $this->Mysql = $Platform instanceof AbstractMySQLPlatform;
         $this->AssertConnection();
@@ -47,7 +51,12 @@ final class DocumentStore implements RevisionAwareStoreInterface
         $Value = $this->Database->fetchOne('SELECT revision FROM ender_documents WHERE document_key = ?', [$Key], [ParameterType::STRING]);
         if ($Value === false) { return 0; }
         $Revision = filter_var($Value, FILTER_VALIDATE_INT);
-        if ($Revision === false || $Revision < 1) { throw new \RuntimeException('Invalid persisted document revision.'); }
+        if ($Revision === false || $Revision < 1) {
+            throw ExceptionMessages::Attach(
+                new \RuntimeException('Invalid persisted document revision.'),
+                'ender.storage.stored_revision_invalid',
+            );
+        }
         return $Revision;
     }
 
@@ -64,7 +73,10 @@ final class DocumentStore implements RevisionAwareStoreInterface
         $Payload = $Row['payload'];
         if (is_resource($Payload)) { $Payload = stream_get_contents($Payload); }
         if ($Revision === false || $Revision < 1 || !is_string($Payload)) {
-            throw new \RuntimeException('Invalid persisted document.');
+            throw ExceptionMessages::Attach(
+                new \RuntimeException('Invalid persisted document.'),
+                'ender.storage.stored_document_invalid',
+            );
         }
         return ['revision' => $Revision, 'data' => DocumentCodec::Decode($Payload)];
     }
@@ -82,7 +94,7 @@ final class DocumentStore implements RevisionAwareStoreInterface
                     [$Key, $Payload], [ParameterType::STRING, ParameterType::STRING]
                 );
             } catch (UniqueConstraintViolationException $Error) {
-                throw new StorageConflictException('Document already exists.', 0, $Error);
+                throw StorageConflictException::ForPublicMessage('ender.storage.document_exists', 'This document already exists.', 'Document already exists.', 0, $Error);
             }
         } else {
             $Changed = $this->Database->executeStatement(
@@ -91,20 +103,26 @@ final class DocumentStore implements RevisionAwareStoreInterface
                 [ParameterType::INTEGER, ParameterType::STRING, ParameterType::STRING, ParameterType::INTEGER]
             );
         }
-        if ($Changed !== 1) { throw new StorageConflictException('Document changed concurrently.'); }
+        if ($Changed !== 1) { throw StorageConflictException::ForPublicMessage('ender.storage.document_write_conflict', 'The document has changed. Reload it and retry.', 'Document changed concurrently.'); }
         return $ExpectedRevision + 1;
     }
 
     private function AssertConnection(): void
     {
         if (!$this->Database->isAutoCommit() || $this->Database->isTransactionActive()) {
-            throw new \LogicException('Document storage requires autocommit and no caller-owned transaction.');
+            throw ExceptionMessages::Attach(
+                new \LogicException('Document storage requires autocommit and no caller-owned transaction.'),
+                'ender.storage.write_requires_independent_operation',
+            );
         }
         // Also reject a transaction started directly on the native PDO connection.
         $Native = $this->Database->getNativeConnection();
         if ($Native instanceof \PDO && ($Native->inTransaction()
             || $this->Mysql && !(bool) $Native->getAttribute(\PDO::ATTR_AUTOCOMMIT))) {
-            throw new \LogicException('Document storage requires native autocommit and no caller-owned transaction.');
+            throw ExceptionMessages::Attach(
+                new \LogicException('Document storage requires native autocommit and no caller-owned transaction.'),
+                'ender.storage.write_requires_independent_operation',
+            );
         }
     }
 }

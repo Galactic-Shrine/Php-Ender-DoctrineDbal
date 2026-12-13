@@ -1,0 +1,4 @@
+{
+  "ender.doctrine.date_platform_unsupported": "Базата данни не поддържа избрания тип дата.",
+  "ender.doctrine.date_type_conflict": "Заявлението вече има конфликтен тип дата."
+}

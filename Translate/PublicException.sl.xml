@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<translations xml:space="preserve">
+  <text key="ender.doctrine.date_platform_unsupported">Zbirka podatkov ne podpira izbrane vrste datuma.</text>
+  <text key="ender.doctrine.date_type_conflict">Program že ima nasprotujoč si tip datuma.</text>
+</translations>

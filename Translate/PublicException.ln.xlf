@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file source-language="en" target-language="ln" datatype="plaintext" original="PublicException">
+    <body>
+      <trans-unit id="ender.doctrine.date_platform_unsupported" xml:space="preserve"><source>The database does not support the selected date type.</source><target>Database na na na na na na na na na na na na na na na na na na na na na na</target></trans-unit>
+      <trans-unit id="ender.doctrine.date_type_conflict" xml:space="preserve"><source>The application already has a conflicting date type.</source><target>Posa ya ya na na na na na na na na na na na na na na na na na na.</target></trans-unit>
+    </body>
+  </file>
+</xliff>

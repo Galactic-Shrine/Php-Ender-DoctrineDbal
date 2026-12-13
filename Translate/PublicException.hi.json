@@ -1,0 +1,4 @@
+{
+  "ender.doctrine.date_platform_unsupported": "डेटाबेस चयनित तिथि प्रकार का समर्थन नहीं करता है।",
+  "ender.doctrine.date_type_conflict": "आवेदन पहले से ही एक संघर्ष की तारीख प्रकार है।"
+}

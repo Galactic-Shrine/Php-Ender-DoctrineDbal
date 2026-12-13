@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<translations xml:space="preserve">
+  <text key="ender.doctrine.date_platform_unsupported">এই ডাটাবেস দ্বারা নির্বাচিত তারিখের ধরন সমর্থিত নয় ।</text>
+  <text key="ender.doctrine.date_type_conflict">অ্যাপ্লিকেশনের ক্ষেত্রে দ্বন্দ্বযুক্ত তারিখ উপস্থিত রয়েছে ।</text>
+</translations>

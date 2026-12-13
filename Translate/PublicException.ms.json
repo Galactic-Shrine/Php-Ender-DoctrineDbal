@@ -1,0 +1,4 @@
+{
+  "ender.doctrine.date_platform_unsupported": "Basis data tidak mendukung jenis tanggal yang dipilih.",
+  "ender.doctrine.date_type_conflict": "Aplikasi tesifier sudah memiliki tipe tanggal yang saling bertentangan."
+}

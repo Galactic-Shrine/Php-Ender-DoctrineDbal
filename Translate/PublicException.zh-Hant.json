@@ -1,0 +1,4 @@
+{
+  "ender.doctrine.date_platform_unsupported": "資料庫不支援所選取的日期型態。",
+  "ender.doctrine.date_type_conflict": "该應用程式已有相冲突的日期型態。"
+}

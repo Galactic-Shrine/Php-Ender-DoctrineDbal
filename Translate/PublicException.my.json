@@ -1,0 +1,4 @@
+{
+  "ender.doctrine.date_platform_unsupported": "အဆိုပါ database ကို select date type ကိုထောက်ပံ့သွယ်မဟုတ်။",
+  "ender.doctrine.date_type_conflict": "အဆိုပါ Application ကိုအကြံပြုချက်အမျိုးအစားအကြံပြုချက်ဖြစ်ပါတယ်."
+}

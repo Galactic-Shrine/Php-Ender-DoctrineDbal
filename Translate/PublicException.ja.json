@@ -1,0 +1,4 @@
+{
+  "ender.doctrine.date_platform_unsupported": "データベースは、選択した日付タイプをサポートしていません。",
+  "ender.doctrine.date_type_conflict": "既に適用に矛盾する日付タイプがあります。"
+}

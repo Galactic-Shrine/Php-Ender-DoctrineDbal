@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<translations xml:space="preserve">
+  <text key="ender.doctrine.date_platform_unsupported">ລະຫັດ QR ຂອງທ່ານບໍ່ມີປະໂຫຍດຂອງປະໂຫຍດທີ່ຖືກນໍາໃຊ້.</text>
+  <text key="ender.doctrine.date_type_conflict">ການນໍາສະເຫນີແມ່ນບໍ່ມີປະເພດຂອງການຄາດຄະເນດິນຟ້າອາກາດ.</text>
+</translations>

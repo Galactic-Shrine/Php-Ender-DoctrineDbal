@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<translations xml:space="preserve">
+  <text key="ender.doctrine.date_platform_unsupported">Database is not supporting the selected date type (ಸೂಚಿಯಲ್ ಆವೃತ್ತಿ) ಎಂದು ತಿಳಿದುಬಂದಿದೆ.</text>
+  <text key="ender.doctrine.date_type_conflict">Subscribe has already a conflicting date type (ಇದನ್ನು ಅರಿತುಕೊಳ್ಳುವ ಒಂದು ದಿನ) ಎಂದು ತಿಳಿದು ಬಂದಿದೆ.</text>
+</translations>

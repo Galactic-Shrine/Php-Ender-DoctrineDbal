@@ -1,0 +1,2 @@
+ender.doctrine.date_platform_unsupported: "ฐานข้อมูลไม่รองรับชนิดของวันที่ที่เลือกไว้"
+ender.doctrine.date_type_conflict: "โปรแกรมมีประเภทของวันที่ขัดแย้งอยู่แล้ว"

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<translations xml:space="preserve">
+  <text key="ender.doctrine.date_platform_unsupported">Ní thacaíonn an bunachar sonraí leis an gcineál dáta roghnaithe.</text>
+  <text key="ender.doctrine.date_type_conflict">Tá cineál dáta coimhlinte ag an iarratas cheana féin.</text>
+</translations>
