@@ -1,32 +1,41 @@
-# Ender Doctrine DBAL
+<p align="center"><img src="https://raw.githubusercontent.com/Galactic-Shrine/Php-Ender-Workspace/26913ee80e8c9cdedca0c0dc7d0653809427a95e/.github/Images/EnderFramework.png" width="420" alt="Bannière Ender Framework, lettrage argenté et orbite violette" /></p>
 
-Package optionnel **ender/doctrine-dbal** : PHP ^8.4, Doctrine DBAL ^4.6 et ender/storage. Version verrouillée : DBAL 4.6.0.
+<h1 align="center"><img src="https://raw.githubusercontent.com/Galactic-Shrine/Php-Ender-Workspace/26913ee80e8c9cdedca0c0dc7d0653809427a95e/.github/Images/Favicon.png" width="36" height="36" align="middle" alt="Emblème violet d’Ender Framework" /> Galactic Shrine Ender Doctrine DBAL</h1>
 
-```php
-use GalacticShrine\Ender\DoctrineDbal\ConnectionFactory;
-use GalacticShrine\Ender\DoctrineDbal\DocumentStore;
+<p align="center"><strong>Nom court</strong> Ender Doctrine DBAL<br />
+<strong>Acronyme</strong> G.S.E.D.D.<br />
+<strong>Langage</strong> PHP 8.4 minimum<br />
+<strong>Ender 1.x</strong> PHP 8.4 et 8.5<br />
+<strong>Dépôt</strong> Php-Ender-DoctrineDbal<br />
+<strong>Paquet Composer</strong> ender/doctrine-dbal</p>
 
-$Connection = ConnectionFactory::Create(['driver' => 'pdo_sqlite', 'path' => $Project . '/var/documents.sqlite']);
-$Store = new DocumentStore($Connection);
-// Provisionnement explicite seulement : $Store->InitializeSchema();
-$Snapshot = $Store->Load('app.settings');
-$Store->Save('app.settings', $Snapshot['revision'], ['locale' => 'fr']);
-```
+<p align="center"><a href="README.en.md">English</a> | <strong>Français</strong></p>
 
-Pour MySQL : driver=pdo_mysql, host, port, dbname, user, password, charset=utf8mb4. L'application fournit ses paramètres privés.
+<p align="center">
+  <img src="https://img.shields.io/badge/Statut-Alpha-805500?style=flat-square" alt="Statut · Alpha" />
+  <a href="LICENSE.md"><img src="https://img.shields.io/badge/Licence-BSD--3--Clause-21604A?style=flat-square" alt="Licence · BSD-3-Clause" /></a>
+  <!-- ALL-CONTRIBUTORS-BADGE:START -->
+  <a href="#contributeurs"><img src="https://img.shields.io/badge/all_contributors-1-orange.svg?style=flat-square" alt="All Contributors" /></a>
+  <!-- ALL-CONTRIBUTORS-BADGE:END -->
+</p>
 
-DocumentStore conserve la table ender_documents de l'alpha.12, ses clés sensibles à la casse, ses révisions et ses payloads JSON typés. Les données PDO SQLite/MySQL sont compatibles dans les deux sens. InitializeSchema crée une table absente ; il n'altère pas un schéma existant.
+<p align="center">Ender Doctrine DBAL relie Ender à Doctrine DBAL pour gérer les connexions SQL et le stockage de données structurées. <a href="GUIDE.md">Guide technique</a>. <strong>Ce projet est en version alpha et n’est pas destiné à la production.</strong></p>
 
-Le contrat VersionedStoreInterface permet de réutiliser Configuration, Odyssey et StorageMigration. JSON et YAML restent autonomes.
+<h2 align="center"><a name="contributeurs"></a>Contributeurs</h2>
 
-Une connexion dédiée en autocommit est requise. Les transactions DBAL ou PDO actives et l'autocommit désactivé sont refusés sans commit du travail de l'appelant. Les conflits d'unicité/révision deviennent StorageConflictException ; les autres erreurs SQL se propagent. SQLite et MySQL sont les plateformes validées.
+<!-- ALL-CONTRIBUTORS-LIST:START -->
+<table align="center">
+  <tbody>
+    <tr>
+      <td align="center">
+        <a href="https://github.com/GsKizuna"><img src="https://avatars.githubusercontent.com/u/2974534?v=4&amp;s=80" width="80" alt=""/><br/><strong>GsKizuna</strong></a><br/>
+        <a href="https://github.com/Galactic-Shrine/Php-Ender-DoctrineDbal/commits?author=GsKizuna" title="Code">💻 Code</a>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<!-- ALL-CONTRIBUTORS-LIST:END -->
 
-[Guide complet](../Php-Ender-Documentation/DOCTRINE.md).
+<h2 align="center">Licence</h2>
 
-## Instants UTC avec microsecondes
-
-`UtcDateTimeImmutableType` conserve les six décimales de `DATETIME(6)` sous MySQL et le texte de date sous SQLite. Il convertit les instants en UTC à l'écriture et les relit en UTC indépendamment du fuseau PHP. Il accepte `DateTimeImmutable` ou `null`, et refuse les dates SQL invalides. Les dates civiles (anniversaires) restent des `date_immutable` Doctrine ordinaires. Les autres plateformes ne sont pas déclarées prises en charge.
-
-L'enregistrement est explicite et idempotent : `DateTimeTypes::Register(Type::getTypeRegistry())`. Le nom de mapping est `UtcDateTimeImmutableType::NAME` (`ender_datetime_immutable_utc`). Aucun type standard n'est remplacé et aucun schéma n'est modifié par l'enregistrement. Les tests couvrent fuseau de processus distinct, hiver/été, précision, valeurs nulles et conflit de registre.
-
-Ajout local du 7 décembre 2026 pour l'intégration ORM de GsIP. Il ne constitue pas une publication d'une nouvelle alpha du framework. GsIP intègre une copie du composant issue de cette source, avec une version Composer locale et un manifeste de provenance.
+<p align="center"><a href="LICENSE.md">BSD-3-Clause</a> © 2026 ⋞Galactic-Shrine⋟</p>
